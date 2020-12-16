@@ -2,8 +2,6 @@
 
 Component - Widget of the source it can be text. Image ect …
 
-- determines which domain should be called UAA/v1 and staging/prod
-
 ### Functional Component:
 
 - Used for presenting static Data 
@@ -13,9 +11,10 @@ Component - Widget of the source it can be text. Image ect …
 ## Example
 ```js
      const className = () => {
-                               return (
-                                     <Text> Hi This RN </Text>
-                                   );
-                           }
+         return (
+           <Text> Hi This RN </Text>
+         );
+   }
 
-``
+```
+
