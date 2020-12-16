@@ -51,7 +51,7 @@
 - must have render() method
 - pass the props tp class component and access them with this.props
 
-Example:
+**Example:**
 
 ```js
 import React form 'react';
@@ -76,10 +76,8 @@ render() {
 export default classNamehere
 ```
 
-
 **So why to use functional components insted of class component?**
-
 Benefits you get by using functional components in React:
-1.Functional component are much easier to read and test because they are plain JavaScript functions without state or lifecycle-hooks
-2.It has less code which makes it more readable
-3.It will get easier to separate container and presentational components because you need to think more about your component’s state if you don’t have access to setState() in your component
+- Functional component are much easier to read and test because they are plain JavaScript functions without state or lifecycle-hooks
+- It has less code which makes it more readable
+- It will get easier to separate container and presentational components because you need to think more about your component’s state if you don’t have access to setState() in your component
