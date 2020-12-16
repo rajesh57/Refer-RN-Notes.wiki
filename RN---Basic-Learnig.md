@@ -2,13 +2,13 @@
 
 Component - Widget of the source it can be text. Image ect …
 
-### Functional Component:
+#### Functional Component:
 
 - Used for presenting static Data 
 - Can’t handle fetching data
 - easy to write
 
-## Example
+#### Example
 ```js
      const className = () => {
          return (
