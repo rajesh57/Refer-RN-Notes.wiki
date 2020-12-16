@@ -1,6 +1,6 @@
 # React native Basics:
 
-Component - Widget of the source it can be text. Image ect …
+**Component** - Widget of the source it can be text. Image ect …
           -  It is the function and returns some JSX 
 
 **React Element** -  Simple java script object describing what’s going to appear on the screen.
@@ -31,8 +31,9 @@ Component - Widget of the source it can be text. Image ect …
 #### Functional Component:
 
 - Used for presenting static Data 
+- stateless component its accept the data and display on the screen
 - Can’t handle fetching data
-- easy to write
+- We can use React Hooks in functional component,useEffect(), useState hook can be used to replicate lifecycle behaviour
 
 #### Example
 ```js
@@ -44,3 +45,41 @@ Component - Widget of the source it can be text. Image ect …
 
 ```
 
+#### Class Component:
+- It is regular ES6 classes that extends component class
+- StateFull component implement logic and state
+- must have render() method
+- pass the props tp class component and access them with this.props
+
+Example:
+
+```js
+import React form 'react';
+import {Text} from 'react-native'
+
+class classNamehere extends Component {
+   
+   constructor(props){
+    super(props); 
+    this.state = {
+       testName:'rajesh';
+    }
+   }
+}
+
+render() {
+   return (
+      <Text>{ this.state.testName}</Text>
+     );
+}
+ 
+export default classNamehere
+```
+
+
+**So why to use functional components insted of class component?**
+
+Benefits you get by using functional components in React:
+1.Functional component are much easier to read and test because they are plain JavaScript functions without state or lifecycle-hooks
+2.It has less code which makes it more readable
+3.It will get easier to separate container and presentational components because you need to think more about your component’s state if you don’t have access to setState() in your component
