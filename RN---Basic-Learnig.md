@@ -85,13 +85,13 @@ export default classNamehere
 
 #### React Native Component Life cycle methods:
    **Mounting methods**
-         1. constructor()
+         - constructor()
              First method called when screen load. it used for create a States
-         2. componentWillMount()  : Deprecated after RN 0.60
+         - componentWillMount()  : Deprecated after RN 0.60
               called after constructor methods it used for async calls
-         3. render()
+         - render()
               its used for render the UI
-         4. componentDidMount()
+         - componentDidMount()
             its called after render() it used for netwotk calls
 
    **Updating methods**
