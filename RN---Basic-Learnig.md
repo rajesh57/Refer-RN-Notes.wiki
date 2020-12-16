@@ -83,4 +83,17 @@ export default classNamehere
 - It will get easier to separate container and presentational components because you need to think more about your component’s state if you don’t have access to setState() in your component
 
 
-#### Class Component Life cycle methods:
+#### React Native Component Life cycle methods:
+   **Mounting methods**
+         1. constructor()
+             First method called when screen load. it used for create a States
+         2. componentWillMount()  : Deprecated after RN 0.60
+              called after constructor methods it used for async calls
+         3. render()
+              its used for render the UI
+         4. componentDidMount()
+            its called after render() it used for netwotk calls
+
+   **Updating methods**
+             This methods used for update value of Props and State. this is called automatically when component re-render
+         
