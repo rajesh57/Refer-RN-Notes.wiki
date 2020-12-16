@@ -108,7 +108,7 @@ export default classNamehere
              its called every time before screen or paranet componet re-renders
              By passing false stop re-rendering 
 
-         - componentWillUpdate(nextProp, nextState)
+         - componentWillUpdate(nextProp, nextState) : Deprecated after RN 0.60
              its called before re-rendering when new state and props is received for updating
 
          - componentDidUpdate(prevProp, prevState)
