@@ -27,6 +27,15 @@
 ```
 
 --------------------------------------------------------------------------------------------------------
+
+**Pure Component** 
+
+ - Pure component is not re-render when parent componet re-render
+ - it only re-render pure componet state or props changed 
+ - When props or state changes, PureComponent will do a shallow comparison on both props and state.
+ 
+
+--------------------------------------------------------------------------------------------------------
 **React Component** - It is a function or class that accepts an input and returns a React element.
 
 
