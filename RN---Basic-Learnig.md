@@ -121,7 +121,7 @@ export default classNamehere
          - componentWillUnmount()
               its called when component removed from DOM
 
-     **Error handling methods**
+   **Error handling methods**
           
          - componentDidCatch(error, info)
                Find error between javascript code.
