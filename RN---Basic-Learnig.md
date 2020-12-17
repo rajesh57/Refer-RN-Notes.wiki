@@ -2,7 +2,7 @@
 
 **Component** - Widget of the source it can be text. Image ect …
           -  It is the function and returns some JSX 
-
+--------------------------------------------------------------------------------------------------------
 **React Element** -  Simple java script object describing what’s going to appear on the screen.
 
 #### Example
@@ -26,7 +26,10 @@
    );
 ```
 
+--------------------------------------------------------------------------------------------------------
 **React Component** - It is a function or class that accepts an input and returns a React element.
+
+
 
 #### Functional Component:
 
@@ -44,7 +47,7 @@
    }
 
 ```
-
+--------------------------------------------------------------------------------------------------------
 #### Class Component:
 - It is regular ES6 classes that extends component class
 - StateFull component implement logic and state
@@ -82,7 +85,7 @@ export default classNamehere
 - It has less code which makes it more readable
 - It will get easier to separate container and presentational components because you need to think more about your component’s state if you don’t have access to setState() in your component
 
-
+--------------------------------------------------------------------------------------------------------
 #### React Native Component Life cycle methods:
    **Mounting methods**
 
