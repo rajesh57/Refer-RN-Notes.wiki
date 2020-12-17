@@ -192,4 +192,19 @@ export default class App extends Component {
 }
 ```
 --------------------------------------------------------------------------------------------------------
-  ####Props
+  #### Props
+
+    - Props stands for "Properties"
+    - Using Props pass the data from the Parent to Child component 
+    - Props immutable - Unchangable inside the component 
+    - It used for comminication between the component 
+ 
+  #### State
+
+    - State used for data that is going to change
+    - Its a JS object which contains data related to the component 
+    - State is mutable - accessble only inside the component it cannot be accessed by child component 
+    - State is must initialied when component created 
+    - State updated using setState() method 
+
+--------------------------------------------------------------------------------------------------------
