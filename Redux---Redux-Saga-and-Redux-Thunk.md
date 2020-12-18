@@ -8,9 +8,19 @@ Predictable state container for JavaScript apps, and a very valuable tool for or
 - Reducer
 - Store 
 - Dispatch 
-**[ARSD]**
-```js
-  
 
+**[ARSD]**
+
+** Action **
+
+Its is plain java script object it tell Reducer to modify the state
+It contain TYPE and PAYLOAD (optional) property tell to Reducer command the specific operation
+
+Example 
+```js
+ const actionExample = () => {
+  type: "SPLIT_NAME",
+  paylod: "rajesh"
+};
 ```
 
