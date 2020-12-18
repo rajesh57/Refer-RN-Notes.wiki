@@ -89,7 +89,77 @@ Connect is a function that communicates with the Provider.
 
 **mapStateToProps**
 
-* This is  called when you want to get the value of the global state from your component
+*  This is  called when you want to get the value of the global state from your component
 *  It connects redux state to props of react component.
 *  This means that any time the store is updated, mapStateToProps will be called. The results of mapStateToProps must be a plain object, which will be merged into the component’s props.
 
+**mapDispatchToProps**
+
+*  It connects redux actions to react props
+*  if you want to change the value of global state you need an action. mapDispatchToProps is used to bind action in your component.
+
+Example 
+```js
+
+import React, { Component } from 'react-native';
+import { connect } from 'react-redux';
+import PropTypes from 'prop-types';
+
+class ItemsContainer extends Component {
+  constructor(props) {
+    super(props);
+    const { items, filters } = props;
+    this.state = {
+      items,
+      filteredItems: filterItems(items, filters),
+    };
+    this.filterItems = this.filterItems.bind(this);
+  }
+
+  componentWillReceiveProps(nextProps) {
+    const { itmes } = this.state;
+    const { filters } = nextProps;
+    this.setState({ filteredItems: filterItems(items, filters) });
+  }
+
+  filterItems = (items, filters) => {
+    /* return filtered list */
+  };
+
+  render() {
+    return <View>/*display the filtered items */</View>;
+  }
+}
+
+/*
+define dispatch methods in propTypes so that they are validated.
+*/
+ItemsContainer.propTypes = {
+  items: PropTypes.array.isRequired,
+  filters: PropTypes.array.isRequired,
+  onMyAction: PropTypes.func.isRequired,
+};
+
+/*
+map state to props
+*/
+const mapStateToProps = state => ({
+  items: state.App.Items.List,
+  filters: state.App.Items.Filters,
+});
+
+/*
+connect dispatch to props so that you can call the methods from the active props scope.
+The defined method `onMyAction` can be called in the scope of the componets props.
+*/
+const mapDispatchToProps = dispatch => ({
+  onMyAction: value => {
+    dispatch(() => console.log(`${value}`));
+  },
+});
+
+/* clean way of setting up the connect. */
+export default connect(mapStateToProps, mapDispatchToProps)(ItemsContainer);
+
+
+```
