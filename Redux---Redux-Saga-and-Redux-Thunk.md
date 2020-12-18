@@ -26,3 +26,45 @@ Example
 };
 ```
 
+**Reducer** 
+
+A reducer is a pure function that takes the previous state and an action as arguments and returns a new state.
+
+Example 
+```js
+const reducer = (state, action) => {
+  switch(action.type) {
+   case:"SPLIT_NAME" 
+     return action.payload.split(' ');
+ }
+ return state;
+}
+
+```
+
+**Store** 
+
+A store is a state container which holds the application’s state. Redux can have only a single store in your application.
+
+When create a redux store create it expect to pass atleast one reducer function 
+
+
+Example 
+```js
+
+const store = Redux.createStore(reducer);
+
+```
+
+**Dispatch** 
+
+dispatch is a function of the Redux store. dispatch action to store perform some action
+This is the only way to trigger a state change. 
+
+
+Example 
+```js
+
+store.dispatch(actionExample);
+
+```
