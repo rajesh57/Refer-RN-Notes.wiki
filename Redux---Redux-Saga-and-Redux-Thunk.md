@@ -28,7 +28,7 @@ Example
 
 **Reducer** 
 
-A reducer is a pure function that takes the previous state and an action as arguments and returns a new state.
+A reducer is a pure function that takes the current state and an action as arguments and returns a new state.
 
 Example 
 ```js
@@ -59,6 +59,7 @@ const store = Redux.createStore(reducer);
 **Dispatch** 
 
 dispatch is a function of the Redux store. dispatch action to store perform some action
+
 This is the only way to trigger a state change. 
 
 
@@ -68,3 +69,27 @@ Example
 store.dispatch(actionExample);
 
 ```
+
+**Middleware**
+
+Middleware is the suggested way to extend Redux with custom functionality. 
+
+Middlewares are used to dispatch async functions. We configure Middleware's while creating a store.
+
+Example 
+```js
+
+const store = createStore(reducers, initialState, middleware);
+
+```
+
+**Connect**
+
+Connect is a function that communicates with the Provider.
+
+**mapStateToProps**
+
+* This is  called when you want to get the value of the global state from your component
+*  It connects redux state to props of react component.
+*  This means that any time the store is updated, mapStateToProps will be called. The results of mapStateToProps must be a plain object, which will be merged into the component’s props.
+
