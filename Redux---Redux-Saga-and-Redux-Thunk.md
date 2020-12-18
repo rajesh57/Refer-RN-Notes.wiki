@@ -15,6 +15,7 @@ Predictable state container for JavaScript apps, and a very valuable tool for or
 **Action** 
 
 Its is plain java script object it tell Reducer to modify the state
+
 It contain TYPE and PAYLOAD (optional) property tell to Reducer command the specific operation
 
 Example 
