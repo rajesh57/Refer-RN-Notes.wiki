@@ -184,7 +184,8 @@ export default connect(mapStateToProps, mapDispatchToProps)(ItemsContainer);
 ```
 
 --------------------------------------------------------------------------------------------------------
-**Generator Function**
+
+### Generator Function
 
  Its is an function that can be passed and resumed,instead of executing function at a one pass.
 
@@ -202,4 +203,6 @@ console.log(test.next()); // {value:"first value", done:false}
 console.log(test.next()); // {value:"second value", done:false}
 console.log(test.next()); // {value:"third value", done:true}
 ```
+
+--------------------------------------------------------------------------------------------------------
  
