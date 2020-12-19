@@ -238,7 +238,7 @@ function* testAction() {
 }
 ```
 
-**Effect Creators **
+### **Effect Creators ****
 
 - Call:
 
