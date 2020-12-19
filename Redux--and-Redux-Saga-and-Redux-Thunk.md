@@ -216,7 +216,7 @@ It easy to test
 
 **Saga Helpers  and Effect Creators:**
 
-**Saga Helpers: **
+**Saga Helpers**
 
  - takeEvery :  
 
