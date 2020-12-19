@@ -206,3 +206,65 @@ console.log(test.next()); // {value:"third value", done:true}
 
 --------------------------------------------------------------------------------------------------------
  
+### Redux Saga
+
+It a middleware library, handling side effect of React app.
+
+It allows to write the asynchronous code that looks like synchronous 
+
+It easy to test
+
+**Saga Helpers  and Effect Creators:**
+
+**Saga Helpers: **
+
+ - takeEvery :  
+
+Takes every matching action and runs the instructed saga, can run concurrent takes.
+
+```js
+function* testAction() {
+ yield takeEvery(‘ACTION’, workerSagaToRun)
+}
+```
+
+ - takeLatest :  
+
+Takes every matching action and runs the instructed saga, but cancels any previous saga task if it is still running.
+
+```js
+function* testAction() {
+ yield takeLatest(‘ACTION’, workerSagaToRun)
+}
+```
+
+**Effect Creators **
+
+- Call:
+
+  runs a function if its returns a promise, pause the saga until the promise is resolved.
+
+- Put:
+ 
+dispatches an action in to store.
+
+- Select:
+ 
+it returns the full state of the application
+
+- take: 
+
+wait for a redux action/actions to be dispatched into the store
+
+- fork:
+
+ performs a non-blocking call to a generator or a function that returns a promise. It is useful to call fork on each of the sagas you want to run when you start your application since it will run all the sagas concurrently.
+
+```js
+function* testAction() {
+const response = yield call(testFun)
+ yield pul(actionToDispatch(response))
+}
+
+```
+
