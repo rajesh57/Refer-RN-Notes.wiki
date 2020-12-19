@@ -238,7 +238,7 @@ function* testAction() {
 }
 ```
 
-### **Effect Creators ****
+**Effect Creators**
 
 - Call:
 
@@ -268,3 +268,31 @@ const response = yield call(testFun)
 
 ```
 
+Code Setup :
+
+// Root Saga:
+/ single entry point to start all Sagas at once
+
+```js
+export default function* rootSaga() {
+  yield all([
+    helloSaga(),
+    watchIncrementAsync()
+  ])
+}
+
+```
+
+// Inital Saga setup
+```js
+
+import {createStore, applyMiddleware} from 'redux';
+import createSagaMiddleware from 'redux-saga';
+import rootSaga from  './sagas'
+import reducer from  './reducer'
+
+const sagaMiddleware = createSagaMiddleware(); // create saga middleware
+const store = createStore(reducer, applyMiddleware(sagaMiddleware)); // mount it on store
+sagaMiddleware.run(rootSaga)   // run saga
+
+```
