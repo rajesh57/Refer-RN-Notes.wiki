@@ -296,3 +296,148 @@ const store = createStore(reducer, applyMiddleware(sagaMiddleware)); // mount it
 sagaMiddleware.run(rootSaga)   // run saga
 
 ```
+
+// Watcher Saga setup:
+// the 'watcher' - on every 'API_BUTTON_CLICK' action, run our side effect
+
+```js
+function* watcherSaga() {
+while(true) {
+  yield takeEvery(API_BUTTON_CLICK, getAllData)
+}
+}
+```
+
+// Worker Saga:
+
+```js
+function* getAllData() {
+  try {
+    const data = yield call(getDataFromAPI);
+    yield put({ type: API_BUTTON_CLICK_SUCCESS, payload: data });
+  } catch (e) {
+    yield put({ type: API_BUTTON_CLICK_ERROR, payload: e.message });
+  }
+}
+```
+--------------------------------------------------------------------------------------------------------
+
+**Sage Example code:**
+
+```js
+
+const {Provider, connect} = ReactRedux;
+const {createStore, applyMiddleware} = Redux;
+const createSagaMiddleware = ReduxSaga.default;
+// 2020-10-01: Updated to the latest version of Redux thanks to Alex Mouton (https://github.com/alexmouton)
+const {takeEvery, put, call} = ReduxSaga.effects;
+
+// Reducer
+const initialState = {
+  url: '',
+  loading: false,
+  error: false,
+};
+const reducer = (state = initialState, action) => {
+  switch (action.type) {
+    case 'REQUESTED_DOG':
+      return {
+        url: '',
+        loading: true,
+        error: false,
+      };
+    case 'REQUESTED_DOG_SUCCEEDED':
+      return {
+        url: action.url,
+        loading: false,
+        error: false,
+      };
+    case 'REQUESTED_DOG_FAILED':
+      return {
+        url: '',
+        loading: false,
+        error: true,
+      };
+    default:
+      return state;
+  }
+};
+
+// Action Creators
+const requestDog = () => {
+  return { type: 'REQUESTED_DOG' }
+};
+
+const requestDogSuccess = (data) => {
+  return { type: 'REQUESTED_DOG_SUCCEEDED', url: data.message }
+};
+
+const requestDogError = () => {
+  return { type: 'REQUESTED_DOG_FAILED' }
+};
+
+const fetchDog = () => {
+  return { type: 'FETCHED_DOG' }
+};
+
+// Sagas
+function* watchFetchDog() {
+  yield takeEvery('FETCHED_DOG', fetchDogAsync);
+}
+
+function* fetchDogAsync() {
+  try {
+    yield put(requestDog());
+    const data = yield call(() => {
+      return fetch('https://dog.ceo/api/breeds/image/random')
+              .then(res => res.json())
+      }
+    );
+    yield put(requestDogSuccess(data));
+  } catch (error) {
+    yield put(requestDogError());
+  }
+}
+
+// Component
+class App extends React.Component {
+  render () {
+    return (
+      <div>
+        <button onClick={() => this.props.dispatch(fetchDog())}>Show Dog</button>
+          {this.props.loading 
+            ? <p>Loading...</p> 
+            : this.props.error
+                ? <p>Error, try again</p>
+                : <p><img src={this.props.url}/></p>}
+      </div>
+    )
+  }
+}
+
+// Store
+const sagaMiddleware = createSagaMiddleware();
+const store = createStore(
+  reducer,
+  applyMiddleware(sagaMiddleware)
+);
+sagaMiddleware.run(watchFetchDog);
+
+const ConnectedApp = connect((state) => {
+  console.log(state);
+  return state;
+})(App);
+
+// Container component
+ReactDOM.render(
+  <Provider store={store}>
+    <ConnectedApp />
+  </Provider>,
+  document.getElementById('root')
+);
+
+```
+
+reference : https://blog.logrocket.com/understanding-redux-saga-from-action-creators-to-sagas-2587298b5e71/
+
+--------------------------------------------------------------------------------------------------------
