@@ -182,3 +182,24 @@ export default connect(mapStateToProps, mapDispatchToProps)(ItemsContainer);
 
 
 ```
+
+--------------------------------------------------------------------------------------------------------
+**Generator Function**
+
+ Its is an function that can be passed and resumed,instead of executing function at a one pass.
+
+Example 
+```js
+
+function *myGeneratorFunction() {
+  let first = yield "first value";
+  let second = yield "second value";
+  return "third value";
+}
+
+const test = myGeneratorFunction();
+console.log(test.next()); // {value:"first value", done:false}
+console.log(test.next()); // {value:"second value", done:false}
+console.log(test.next()); // {value:"third value", done:true}
+```
+ 
