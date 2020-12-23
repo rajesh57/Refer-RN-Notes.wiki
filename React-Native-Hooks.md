@@ -11,7 +11,7 @@ const [state, action] = useState('');
 
 #### Example
 ```js
-   import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Text, View, TextInput } from 'react-native';
 
 const App = (props) => {
