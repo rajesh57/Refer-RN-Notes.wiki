@@ -168,13 +168,13 @@ useReducer
 - When use 'useState' or When use 'useReducer' 
 
 useState:                                                        
-  - state variable is (number, String, Boolean)                     
+   - state variable is (number, String, Boolean)                     
   - one or two state transitions                                    
   - No business logic                                               
   - Local state  
                                                  
 useReducer:
-  - state variable is object or array
+   - state variable is object or array
   - Too many state transitions
   - complex business logic
   - Global state
