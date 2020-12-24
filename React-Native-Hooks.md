@@ -9,7 +9,7 @@ const [state, action] = useState('');
 -  useState contains two opbects first is 'state' second is 'action' update the current state
 
 
-#### Example
+****#### Example****
 ```js
 import React, { useState } from 'react';
 import { Text, View, TextInput } from 'react-native';
