@@ -32,3 +32,48 @@ export default App;
 
 ```
 --------------------------------------------------------------------------------------------------------
+
+**useEffect**
+
+- Side effect of functional component 
+- its replacement of React lifecycle method componentDidMount, componentDidUpdate and componentWillUnMount
+- Its called every time component first render and after update the component 
+
+#### Example : useEffect run every render
+```js
+
+useEffect(()=> {
+console.log('this is called every render');
+});
+
+```
+#### Example : useEffect run only first render
+```js
+
+useEffect(()=> {
+console.log('this is called only first render');
+},[]);
+
+```
+
+#### Example : useEffect run every X change
+```js
+const [X, setX] = useState(0);
+
+useEffect(()=> {
+console.log('this is called every X change');
+},[X]);
+
+```
+
+#### Example : useEffect with clean up
+```js
+
+useEffect(()=> {
+  console.log('some taks here');
+ return()=> {
+  console.log('component unmount here');
+ }'
+});
+
+```
