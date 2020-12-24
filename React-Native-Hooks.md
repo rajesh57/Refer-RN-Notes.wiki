@@ -9,7 +9,7 @@ const [state, action] = useState('');
 -  useState contains two opbects first is 'state' second is 'action' update the current state
 
 
-****#### Example****
+#### Example
 ```js
 import React, { useState } from 'react';
 import { Text, View, TextInput } from 'react-native';
@@ -149,3 +149,85 @@ const ChildComp2 = () => {
 }
 export default ChildComp2;
 ```
+--------------------------------------------------------------------------------------------------------
+
+3. **useReducer**
+ 
+- it used for state managemnt also useState is build using useReducer
+
+    Array reduce 
+       1. array.reduce(reducer, initialValue)
+       2. singleValue = reducer(accumulator, itemValue)
+       3. reduce method returns a single value
+
+    useReducer
+       1. useReducer(reducer,initalValue)
+       2. newState = reducer(currentState, action)
+       3. useReducer returns a pair of values [newState, dispatch]
+
+
+- When use 'useState' or When use 'useReducer' 
+   useState:                                                        useReducer:
+      - state variable is (number, String, Boolean)                     - state variable is object or array
+      - one or two state transitions                                    - Too many state transitions
+      - No business logic                                               - complex business logic
+      - Local state                                                     - Global state
+
+
+#### Example
+
+```js
+import React, { useReducer, useEffect } from 'react'
+import axios from 'axios'
+
+const initialState = {
+	loading: true,
+	error: '',
+	post: {}
+}
+
+const reducer = (state, action) => {
+	switch (action.type) {
+		case 'FETCH_SUCCESS':
+			return {
+				loading: false,
+				post: action.payload,
+				error: ''
+			}
+		case 'FETCH_ERROR':
+			return {
+				loading: false,
+				post: {},
+				error: 'Something went wrong!'
+			}
+		default:
+			return state
+	}
+}
+
+function demoApp() {
+
+	const [state, dispatch] = useReducer(reducer, initialState)
+
+	useEffect(() => {
+		axios
+			.get(`https://jsonplaceholder.typicode.com/posts/1`)
+			.then(response => {
+				dispatch({ type: 'FETCH_SUCCESS', payload: response.data })
+			})
+			.catch(error => {
+				dispatch({ type: 'FETCH_ERROR' })
+			})
+	}, [])
+	return (
+		<div>
+			{state.loading ? 'Loading' : state.post.title}
+			{state.error ? state.error : null}
+		</div>
+	)
+}
+
+export default demoApp
+
+```
+--------------------------------------------------------------------------------------------------------
