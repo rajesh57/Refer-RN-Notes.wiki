@@ -166,6 +166,7 @@ useReducer
  3. useReducer returns a pair of values [newState, dispatch]
 
 - When use 'useState' or When use 'useReducer' 
+
 useState:                                                        
   - state variable is (number, String, Boolean)                     
   - one or two state transitions                                    
