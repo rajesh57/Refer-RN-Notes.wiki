@@ -1,6 +1,6 @@
 ##  React Native Hooks:
 
-1.**useState** 
+1. **useState** 
 
 const [state, action] = useState('');
 
@@ -33,7 +33,7 @@ export default App;
 ```
 --------------------------------------------------------------------------------------------------------
 
-**useEffect**
+2. **useEffect**
 
 - Side effect of functional component 
 - its replacement of React lifecycle method componentDidMount, componentDidUpdate and componentWillUnMount
@@ -76,4 +76,76 @@ useEffect(()=> {
  }'
 });
 
+```
+
+--------------------------------------------------------------------------------------------------------
+
+3. **useContext**
+ 
+- Context provide the way of pass data through the component tree with out using props
+ 
+- PROVIDER : Data that can be access sub components (Consumers)
+
+- CONSUMER : Subcribes to the provider to get access to the data it holds
+
+#### Example: 
+ 
+This example pass the value from App.js to Child2 component 
+
+#### App.js 
+```js
+import React from 'react';
+import { View, Text } from 'react-native';
+import ChildComp1 from './ChildComp1';
+
+export const NameContext = React.createContext();
+
+const App = ({name}) => {
+  return (
+    <View>
+     <Text>This App comp</Text>
+       <NameContext.Provider value = {name}>
+        <ChildComp1/>
+       </NameContext.Provider>
+    </View>
+  );
+}
+
+App.defaultProps = {
+ name: 'Rajesh';
+}
+export default App;
+```
+
+#### ChildComp1.js 
+```js
+import React from "react";
+import {View, Text} from 'react-native';
+import ChildComp2 from './ChildComp2';
+const ChildComp1 = () => {
+  return (
+      <View>
+        <ChildComp2/>
+     </View>
+  ); 
+}
+export default ChildComp1;
+```
+
+#### ChildComp2.js 
+```js
+import React, {useContext} from "react";
+import {View, Text} from 'react-native';
+import NameContext from './App';
+
+const ChildComp2 = () => {
+  const name = useContext(NameContext);
+  return (
+      <View> 
+       <Text> Name display from App : {name} </Text>
+     </View>
+  ); 
+ 
+}
+export default ChildComp2;
 ```
