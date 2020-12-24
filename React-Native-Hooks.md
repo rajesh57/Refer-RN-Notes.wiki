@@ -155,24 +155,28 @@ export default ChildComp2;
  
 - it used for state managemnt also useState is build using useReducer
 
-    Array reduce 
-       1. array.reduce(reducer, initialValue)
-       2. singleValue = reducer(accumulator, itemValue)
-       3. reduce method returns a single value
+Array reduce 
+ 1. array.reduce(reducer, initialValue)
+ 2. singleValue = reducer(accumulator, itemValue)
+ 3. reduce method returns a single value
 
-    useReducer
-       1. useReducer(reducer,initalValue)
-       2. newState = reducer(currentState, action)
-       3. useReducer returns a pair of values [newState, dispatch]
-
+useReducer
+ 1. useReducer(reducer,initalValue)
+ 2. newState = reducer(currentState, action)
+ 3. useReducer returns a pair of values [newState, dispatch]
 
 - When use 'useState' or When use 'useReducer' 
-   useState:                                                        useReducer:
-      - state variable is (number, String, Boolean)                     - state variable is object or array
-      - one or two state transitions                                    - Too many state transitions
-      - No business logic                                               - complex business logic
-      - Local state                                                     - Global state
-
+useState:                                                        
+  - state variable is (number, String, Boolean)                     
+  - one or two state transitions                                    
+  - No business logic                                               
+  - Local state  
+                                                 
+useReducer:
+  - state variable is object or array
+  - Too many state transitions
+  - complex business logic
+  - Global state
 
 #### Example
 
