@@ -168,7 +168,7 @@ useReducer
 - When use 'useState' or When use 'useReducer' 
 
 useState:                                                        
-   - state variable is (number, String, Boolean)                     
+  - state variable is (number, String, Boolean)                     
   - one or two state transitions                                    
   - No business logic                                               
   - Local state  
@@ -212,7 +212,8 @@ const reducer = (state, action) => {
 
 function demoApp() {
 
-	const [state, dispatch] = useReducer(reducer, initialState)
+	const [responseData, dispatch] = useReducer(reducer, initialState);
+        // returns new state and dispatch (action)
 
 	useEffect(() => {
 		axios
@@ -226,8 +227,8 @@ function demoApp() {
 	}, [])
 	return (
 		<div>
-			{state.loading ? 'Loading' : state.post.title}
-			{state.error ? state.error : null}
+			{responseData.loading ? 'Loading' : responseData.post.title}
+			{responseData.error ? responseData.error : null}
 		</div>
 	)
 }
