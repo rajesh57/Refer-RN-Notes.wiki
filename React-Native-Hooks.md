@@ -1,6 +1,16 @@
 ##  React Native Hooks:
 
 1. **useState** 
+2. **useEffect**
+3. **useContext**
+4. **useReducer**
+5. **useCallback**
+6. **useMemo**
+7. **useRef**
+8. **customHook**
+
+--------------------------------------------------------------------------------------------------------
+1. **useState** 
 
 const [state, action] = useState('');
 
@@ -151,7 +161,7 @@ export default ChildComp2;
 ```
 --------------------------------------------------------------------------------------------------------
 
-3. **useReducer**
+4. **useReducer**
  
 - it used for state managemnt also useState is build using useReducer
 
@@ -237,3 +247,103 @@ export default demoApp
 
 ```
 --------------------------------------------------------------------------------------------------------
+
+5. **useCallback**
+
+ -  This hook used for the function will change if one of the dependencies has changed.
+ -  Why this hook required: Useful when passing callbacks to optimized child component unnecessary renders
+ -  It used for performace optimization 
+ -  It used for caches the function
+#### Example
+```js
+
+ // Syntax 
+ useCallback(() => {}, []);
+ // it accept arrow function and dependencies array
+
+// This example only render specific child component 
+
+import React, { useState, useCallback } from 'react'
+import Count from './Count'
+import Button from './Button'
+import Title from './Title'
+
+function ParentComponent() {
+	const [age, setAge] = useState(25)
+	const [salary, setSalary] = useState(50000)
+
+	const incrementAge = useCallback(() => {
+		setAge(age + 1)
+	}, [age])
+
+	const incrementSalary = useCallback(() => {
+		setSalary(salary + 1000)
+	}, [salary])
+
+	return (
+		<div>
+			<Title />
+			<Count text="Age" count={age} />
+			<Button handleClick={incrementAge}>Increment Age</Button>
+			<Count text="Salary" count={salary} />
+			<Button handleClick={incrementSalary}>Increment Salary</Button>
+		</div>
+	)
+}
+
+export default ParentComponent
+
+```
+
+--------------------------------------------------------------------------------------------------------
+
+6. **useMemo**
+
+ -  It used for caches the result of invoked function 
+ -  It also avoid re-render of child component when State and Props doesn't change.
+ -  It used for performance optimization
+
+#### Example
+```js
+
+ // Syntax 
+ useMemo(() => {}, []);
+ // it accept arrow function and dependencies array
+
+```
+
+--------------------------------------------------------------------------------------------------------
+
+7. **useRef**
+
+  It used for focus the the input field.
+
+#### Example
+```js
+
+   
+import React, { useRef, useEffect } from 'react'
+
+function FocusInput() {
+
+	const inputRef = useRef(null);
+
+	useEffect(() => {
+		inputRef.current.focus()
+	}, []);
+
+	return (
+		<div>
+	          <input ref={inputRef} type="text" />
+		</div>
+        )
+}
+
+export default FocusInput
+
+```
+--------------------------------------------------------------------------------------------------------
+
+8. **customHook**
+
+We can create endless of custom hooks based on the scenarios 
