@@ -9,7 +9,7 @@ _RCT_EXTERN_METHOD()_ will expose your method to JavaScript, only the methods yo
 #### Example
 
 
-_Step: 1 _
+_Step: 1_
 
 ```js
  // <ProjectName>-Bridging-Header.h
@@ -20,7 +20,7 @@ _Step: 1 _
 ```
 
 
-_Step: 2 _
+_Step: 2_
 
 ```js
 // ModuleName.m
@@ -65,7 +65,7 @@ class ModuleName: NSObject {
 
 ```
 
-_Step: 4 _
+_Step: 4_
 
 Then on the Javascript side you can access it like this: 
 
@@ -83,7 +83,7 @@ _#import "React/RCTEventEmitter.h"(NativeEventEmitter)_-  RCTEventEmitter used s
 
 #### Example
 
-_Step: 1 _
+_Step: 1_
 
 ```js
 #import "React/RCTBridgeModule.h"
@@ -91,7 +91,7 @@ _Step: 1 _
 
 ```
 
-_Step: 2 _
+_Step: 2_
 
 ```js
 // Counter.swift@objc(Counter)
@@ -117,7 +117,7 @@ class Counter: RCTEventEmitter {
 
 ```
 
-_Step: 3 _
+_Step: 3_
 
 ```js
 //subscribe to this event from JS
