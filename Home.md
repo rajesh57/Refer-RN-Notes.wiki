@@ -1,1 +1,1 @@
-Welcome to the React-Native-Leaning wiki!
+Welcome to the Learning notes wiki!
