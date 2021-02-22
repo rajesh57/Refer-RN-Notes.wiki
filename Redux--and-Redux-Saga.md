@@ -260,6 +260,9 @@ wait for a redux action/actions to be dispatched into the store
 
  performs a non-blocking call to a generator or a function that returns a promise. It is useful to call fork on each of the sagas you want to run when you start your application since it will run all the sagas concurrently.
 
+Reference Saga Methods understanding:
+[https://flaviocopes.com/redux-saga/](https://flaviocopes.com/redux-saga/)
+
 ```js
 function* testAction() {
 const response = yield call(testFun)
