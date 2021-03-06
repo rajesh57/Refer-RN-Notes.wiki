@@ -38,7 +38,9 @@
 
 --------------------------------------------------------------------------------------------------------
 
-#### React Component It is a function or class that accepts an input and returns a React element.
+#### React Component:
+
+ - It is a function or class that accepts an input and returns a React element.
 --------------------------------------------------------------------------------------------------------
 
 #### Higher order Component(HOC):
