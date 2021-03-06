@@ -51,7 +51,9 @@ export default App;
 
 - Side effect of functional component 
 - its replacement of React lifecycle method componentDidMount, componentDidUpdate and componentWillUnMount
-- Its called every time component first render and after update the component 
+- Its called every time component first render and after update the component.
+- its called after component visually updated 
+- its is an asynchronus update of the component
 
 #### Example : useEffect run every render
 ```js
@@ -398,8 +400,10 @@ function Timer() {
 
 9. **useLayoutEffect**
 
+- its called before component visually updated 
+- its is an synchronously update of the component
 - useLayoutEffect is synchronously run after a render but before the screen is updated
-- synchronously update the component.
+
 
 99% of the time, useEffect is the right choice. If your code is causing flickering, switch to useLayoutEffect
 
