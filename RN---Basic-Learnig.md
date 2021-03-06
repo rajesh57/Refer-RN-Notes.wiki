@@ -1,7 +1,8 @@
 # React native Basics:
 
-****Component** - Widget of the source it can be text. Image ect …**
-          **-  It is the function and returns some JSX **
+#### Component 
+- Widget of the source it can be text. Image ect …
+- It is the function and returns some JSX **
 --------------------------------------------------------------------------------------------------------
 **React Element** -  Simple java script object describing what’s going to appear on the screen.
 
@@ -36,7 +37,7 @@
  
 
 --------------------------------------------------------------------------------------------------------
-**React Component** - It is a function or class that accepts an input and returns a React element.
+#### React Component** - It is a function or class that accepts an input and returns a React element.
 --------------------------------------------------------------------------------------------------------
 
 #### Higher order Component(HOC):
