@@ -1,4 +1,5 @@
 ##  React Native Hooks:
+
 React Hooks available to use from React version 16.8.0
 
 1. **useState** 
@@ -8,7 +9,9 @@ React Hooks available to use from React version 16.8.0
 5. **useCallback**
 6. **useMemo**
 7. **useRef**
-8. **customHook**
+8. **useImperativeHandle**
+9. **useLayoutEffect**
+10. **customHook**
 
 --------------------------------------------------------------------------------------------------------
 1. **useState** 
@@ -331,7 +334,7 @@ const memoResult = useMemo(testFun,[])
 console.log(memoResult) // rajesh
 console.log(memoResult()) // TypeError
 ```
-// Refer this: https://medium.com/@jan.hesters/usecallback-vs-usememo-c23ad1dc60
+
 --------------------------------------------------------------------------------------------------------
 
 7. **useRef**
