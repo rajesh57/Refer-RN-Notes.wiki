@@ -1,7 +1,7 @@
 # React native Basics:
 
-**Component** - Widget of the source it can be text. Image ect …
-          -  It is the function and returns some JSX 
+****Component** - Widget of the source it can be text. Image ect …**
+          **-  It is the function and returns some JSX **
 --------------------------------------------------------------------------------------------------------
 **React Element** -  Simple java script object describing what’s going to appear on the screen.
 
@@ -37,9 +37,27 @@
 
 --------------------------------------------------------------------------------------------------------
 **React Component** - It is a function or class that accepts an input and returns a React element.
+--------------------------------------------------------------------------------------------------------
 
+#### Higher order Component(HOC):
+- It is a component.It takes another component as an argument.
+- Then, it returns a new component.
 
+#### Example
+```js
+     import React from 'react';
+ 
+    const higherOrderComponent = (WrappedComponent) => {    // Take in a component as argument WrappedComponent
+        class HOC extends React.Component {
+         render() {
+          return <WrappedComponent />;    // And return another component
+        }
+  }
+  return HOC;
+};
 
+```
+--------------------------------------------------------------------------------------------------------
 #### Functional Component:
 
 - Used for presenting static Data 
