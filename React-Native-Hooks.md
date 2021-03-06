@@ -1,4 +1,5 @@
 ##  React Native Hooks:
+React Hooks available to use from React version 16.8.0
 
 1. **useState** 
 2. **useEffect**
@@ -250,6 +251,7 @@ export default demoApp
 
 5. **useCallback**
 
+ -  useCallback returns memorized callback.
  -  This hook used for the function will change if one of the dependencies has changed.
  -  Why this hook required: Useful when passing callbacks to optimized child component unnecessary renders
  -  It used for performace optimization 
@@ -279,6 +281,11 @@ function ParentComponent() {
 	const incrementSalary = useCallback(() => {
 		setSalary(salary + 1000)
 	}, [salary])
+        
+        const incrementSalary = useCallback(()=> {
+             return salary;
+         },[]) // if its empty array as dependencies. it will return old value of  salary
+               // useCallback return memorized version.
 
 	return (
 		<div>
@@ -298,6 +305,7 @@ export default ParentComponent
 --------------------------------------------------------------------------------------------------------
 
 6. **useMemo**
+ -  useMemo returns memorized value that is result of function parameter.
 
  -  It used for caches the result of invoked function 
  -  It also avoid re-render of child component when State and Props doesn't change.
@@ -312,16 +320,31 @@ export default ParentComponent
 
 ```
 
+```js
+
+ // example:
+ function testFun() {
+  return 'rajesh';
+}
+
+const memoResult = useMemo(testFun,[])
+console.log(memoResult) // rajesh
+console.log(memoResult()) // TypeError
+```
+// Refer this: https://medium.com/@jan.hesters/usecallback-vs-usememo-c23ad1dc60
 --------------------------------------------------------------------------------------------------------
 
 7. **useRef**
 
-  It used for focus the the input field.
+The “ref” object is a generic container whose **current** property is mutable and can hold any value
+  
+Example we can use:
+   Textinput
+  Timer and clear
 
-#### Example
+#### Example focus the the input field.
 ```js
 
-   
 import React, { useRef, useEffect } from 'react'
 
 function FocusInput() {
@@ -342,8 +365,42 @@ function FocusInput() {
 export default FocusInput
 
 ```
+
+#### Example Timer
+```js
+function Timer() {
+  const intervalRef = useRef();
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      // ...
+    });
+    intervalRef.current = id;
+    return () => {
+      clearInterval(intervalRef.current);
+    };
+  });
+  // ...
+}
+
+```
+--------------------------------------------------------------------------------------------------------
+8. **useImperativeHandle**
+
+- useImperativeHandle used for customizing Ref
+- it is used for forwardRef
+
 --------------------------------------------------------------------------------------------------------
 
+
+9. **useLayoutEffect**
+
+- useLayoutEffect is synchronously run after a render but before the screen is updated
+- synchronously update the component.
+
+99% of the time, useEffect is the right choice. If your code is causing flickering, switch to useLayoutEffect
+
+--------------------------------------------------------------------------------------------------------
 8. **customHook**
 
 We can create endless of custom hooks based on the scenarios 
