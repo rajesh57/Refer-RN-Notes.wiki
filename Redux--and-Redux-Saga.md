@@ -266,7 +266,7 @@ Reference Saga Methods understanding:
 ```js
 function* testAction() {
 const response = yield call(testFun)
- yield pul(actionToDispatch(response))
+ yield put(actionToDispatch(response))
 }
 
 ```
