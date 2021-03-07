@@ -1,7 +1,16 @@
 
 ### Redux Thunk 
 
-It is a middleware that lets you call action creators that return a function instead of an action object. That function receives the store’s dispatch method, which is then used to dispatch regular synchronous actions inside the body of the function once the asynchronous operations have completed.
+It is a middleware that lets you call action creators that return a function instead of an action object. 
+
+dispatching standard actions, Redux-Thunk middleware allows you to dispatch special functions, called thunks.
+
+standard actions is javascript object it contain TYPE and PAYLOAD (optional) params.
+
+const action =()=> {
+ type:call_api,
+ payload:data
+}
 
 Thunk is a function which optionaly takes some parameters and returns another function, it takes dispatch and getState functions and both of these are supplied by Redux Thunk middleware.
 
@@ -17,30 +26,34 @@ Example:
 
 ```js
  
-import axios from "axios";
-import GET_LIST_API_URL from "../config";
+iimport * as api from 'api';
 
-const fetchList = () => {
-   return (dispatch) => {
-     axios.get(GET_LIST_API_URL)
-     .then((responseData) => {
-     dispatch(getList(responseData.list));
-    })
-   .catch((error) => {
-    console.log(error.message);
-    });
-  };
+import { loginRequest, loginSuccess, loginFailure } from './loginActions';
+
+export const loginThunk =
+
+(name: string, password: string) =>
+
+(dispatch: Function) => {
+
+   dispatch(loginRequest());
+
+   try {
+
+      api.login(name, password);
+
+   }catch (err) {
+
+     dispatch(loginFailure(err));
+
+     return;
+
+   }
+
+   dispatch(loginSuccess());
+
 };
 
-const getList = (payload) => {
-   return {
-    type: "GET_LIST",
-    payload
-   };
-}
-
-export {
-  fetchList
-}
-
 ```
+
+call a login API with a username and password. The thunk first dispatches an action indicating that the request is starting. It then makes the call. Finally, it dispatches either a success action or a failure action depending on whether or not the API call succeeded.
