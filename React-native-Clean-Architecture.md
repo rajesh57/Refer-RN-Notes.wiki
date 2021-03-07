@@ -1,3 +1,6 @@
+
+React native Clean Architecture: ( Redux Saga Middleware)
+
 1. Data Layer (Infrastructure )
 
      It contains all the network API calls and Caching mechanisms 
