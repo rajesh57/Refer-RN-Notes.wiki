@@ -260,6 +260,38 @@ wait for a redux action/actions to be dispatched into the store
 
  performs a non-blocking call to a generator or a function that returns a promise. It is useful to call fork on each of the sagas you want to run when you start your application since it will run all the sagas concurrently.
 
+Running Effects in Parallel
+
+- all: 
+
+   if we want to make API is Parallel Run Saga effects.
+    
+ ```js
+import { all, call } from 'redux-saga/effects'
+
+const [todos, user]  = yield all([
+  call(fetch, '/api/todos'),
+  call(fetch, '/api/user')
+])
+
+```
+
+- race: 
+
+   if we wantRun Saga effects in parallel.
+    
+ ```js
+import { race, call } from 'redux-saga/effects'
+
+const [loginAPI, timeout]  = yield race({
+  loginAPI:call(login),
+  timeout:delay(5000)
+})
+
+```
+If API reach the 5 seconds no response show timeout error.
+
+
 Reference Saga Methods understanding:
 [https://flaviocopes.com/redux-saga/](https://flaviocopes.com/redux-saga/)
 
