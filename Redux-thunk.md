@@ -8,8 +8,11 @@ dispatching standard actions, Redux-Thunk middleware allows you to dispatch spec
 standard actions is javascript object it contain TYPE and PAYLOAD (optional) params.
 
 const action =()=> {
+
  type:call_api,
+
  payload:data
+
 }
 
 Thunk is a function which optionaly takes some parameters and returns another function, it takes dispatch and getState functions and both of these are supplied by Redux Thunk middleware.
