@@ -25,24 +25,57 @@ const [state, action] = useState('');
 
 #### Example
 ```js
-import React, { useState } from 'react';
-import { Text, View, TextInput } from 'react-native';
+import React,{ useState,useEffect } from 'react';
+import { View,Text,TextInput,TouchableOpacity,StyleSheet } from 'react-native';
 
-const App = (props) => {
-  const [name, setName] = useState("")
+// Component Props
+type Props = {
+   name: string;
+   amount: number;
+}
+const MyComp:React.FC<Props>= ({ name, amount }: Props) => {
 
-    return (
-      <View style={styles.container}>
-        <TextInput 
+  //Setting State
+  const [myname, setMyName] = useState('Rajesh');
+ 
+  // LifeCycle Methos
+  useEffect(() => {
+    console.log('use effect called');
+  }, []);
+  
+  const buttonPress = () => {
+    setMyName('Kumar');
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text>
+        {myname}
+      </Text>
+      <TextInput 
           onChangeText={text => setName(text)}
           value={name}
           placeholder="enter here"
         />
-      </View>
-    );
-}
+      <TouchableOpacity onPress={buttonPress} style={styles.button}>
+        <Text>
+           Click Here
+        </Text>      
+      </TouchableOpacity>
+    </View> 
+   );
+};
 
-export default App;
+// Styles
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    flexDirection: 'row'
+  },
+  button: { backgroundColor: 'green' }
+});
+
+export default MyComp;
 
 ```
 --------------------------------------------------------------------------------------------------------
