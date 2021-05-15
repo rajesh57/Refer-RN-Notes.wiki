@@ -81,8 +81,8 @@ export default MyComp;
 
   **Simple API Example:**
 
-```
- import React, { useEffect, useState } from 'react';
+```js
+import React, { useEffect, useState } from 'react';
 import { FlatList, Text, View } from 'react-native';
 
 const  App = () => {
@@ -98,7 +98,6 @@ const  App = () => {
       .catch((error) => console.error(error))
       .finally(() => setLoading(false));
   }, []);
-
 
   const renderItem1 = ( {item}) => {
     return ( <Text> 
@@ -126,6 +125,7 @@ const  App = () => {
 export default App;
 
 ```
+
 --------------------------------------------------------------------------------------------------------
 
 2. **useEffect**
