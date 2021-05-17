@@ -37,15 +37,26 @@ const MyComp:React.FC<Props>= ({ name, amount }: Props) => {
 
   //Setting State
   const [myname, setMyName] = useState('Rajesh');
- 
+  const [myValue, setMyValue] = useState(0);
+
   // LifeCycle Methos
   useEffect(() => {
     console.log('use effect called');
   }, []);
   
-  const buttonPress = () => {
-    setMyName('Kumar');
-  };
+ // This is called only when dependencies changed.
+  const useMyCall = useCallback(()=> {
+        setMyValue(myValue + 1)
+  },[myValue]);
+
+  // Button action
+  const buttonIncreaePress = () => {
+     setMyValue(myValue + 1)
+  }
+
+  const buttonDecreasePress = () => {
+     setMyValue(myValue - 1)
+  }
 
   return (
     <View style={styles.container}>
@@ -57,11 +68,22 @@ const MyComp:React.FC<Props>= ({ name, amount }: Props) => {
           value={name}
           placeholder="enter here"
         />
-      <TouchableOpacity onPress={buttonPress} style={styles.button}>
-        <Text>
-           Click Here
+         <Text>
+          {myValue}
+         </Text> 
+
+        <TouchableOpacity onPress={useMyCall} style={styles.buttonStyle}>
+         <Text>
+          Increase Value
         </Text>      
-      </TouchableOpacity>
+       </TouchableOpacity>
+
+        <TouchableOpacity onPress={buttonDecreasePress} style={styles.buttonStyle}>
+         <Text>
+          Decrease Value
+        </Text>      
+       </TouchableOpacity>
+
     </View> 
    );
 };
@@ -72,7 +94,7 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row'
   },
-  button: { backgroundColor: 'green' }
+  buttonStyle: { backgroundColor: 'green' }
 });
 
 export default MyComp;
