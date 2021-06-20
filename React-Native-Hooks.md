@@ -514,3 +514,12 @@ function Timer() {
 8. **customHook**
 
 We can create endless of custom hooks based on the scenarios 
+
+--------------------------------------------------------------------------------------------------------
+
+**React native Performance Improvement**
+
+
+Referece: [https://blog.logrocket.com/optimize-your-react-native-app-performance/](https://blog.logrocket.com/optimize-your-react-native-app-performance/)
+
+--------------------------------------------------------------------------------------------------------
