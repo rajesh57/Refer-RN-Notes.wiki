@@ -4,6 +4,8 @@ Predictable state container for JavaScript apps, and a very valuable tool for or
 
 ![redux-data-flow](https://user-images.githubusercontent.com/1791931/102633353-381ff000-4148-11eb-9e65-6f02e0475db6.gif)
 
+<img width="963" alt="Redux" src="https://user-images.githubusercontent.com/1791931/125487005-1adc488d-5c7f-4fcd-b975-202ef4a6ec0e.png">
+
 - Action 
 - Reducer
 - Store 
