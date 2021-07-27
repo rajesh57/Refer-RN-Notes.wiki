@@ -39,3 +39,5 @@ export default connect(mapStateToProps,mapDispatchToProps(ScreenName);
   
 We build FlowSaga it contain watchFlowSaga (watchFlowSaga added in to Root Saga)
 From Flow Saga we are can call Core Saga API by dispatch action
+
+<img width="626" alt="Screenshot 2021-07-27 at 13 50 15" src="https://user-images.githubusercontent.com/1791931/127156461-1ad46842-3a62-4f08-adc1-f72cb41615f0.png">
