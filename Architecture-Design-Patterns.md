@@ -60,7 +60,7 @@ From Flow Saga we are can call Core Saga API by dispatch action
 --------------------------------------------------------------------------------------------------------
 
 
-#### MVC (Model-View-Controller)
+#### MVC (Model-View-ViewModel)
 
 <img width="544" alt="Screenshot 2021-08-25 at 20 27 40" src="https://user-images.githubusercontent.com/1791931/130852740-5265d457-3a2b-432a-bb99-489558c78eec.png">
 
